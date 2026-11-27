@@ -1,0 +1,45 @@
+.agents/skills/create-ticket/SKILL.md
+  s_29c5d92aa2d82e::t_9bd64609634941 20
+.agents/skills/reconcile-blueprint/SKILL.md
+  s_29c5d92aa2d82e::t_8b19420e7dd506 2-3,6,8,14,19,27,32
+.github/workflows/ci.yml
+  s_29c5d92aa2d82e::t_4ec1aa6666bd21 18-19
+.github/workflows/nightly-e2e.yml
+  s_29c5d92aa2d82e::t_338b6cfab34e43 15-16
+AGENTS.md
+  s_29c5d92aa2d82e::t_494886c24f3f08 14-15,18,28,50
+README.md
+  s_29c5d92aa2d82e::t_313e050aebd3f8 17,23,38,40-41,51,98,119,121,125,129,148
+blueprint/AGENTS.md
+  s_29c5d92aa2d82e::t_4ae6d89f5a042e 1
+blueprint/README.md
+  s_29c5d92aa2d82e::t_270af409eaecaf 1,6-8,14,20,22,24
+docs/walkthrough.md
+  s_29c5d92aa2d82e::t_0534ae16f77c7a 27,34
+scripts/doctor.sh
+  s_29c5d92aa2d82e::t_73cc9c6b64f97d 15,20
+scripts/reconcile_blueprint.py
+  s_29c5d92aa2d82e::t_9ed73f91d50ada 2,11-12,14,52,64,71,73
+services/notes-service/AGENTS.md
+  s_29c5d92aa2d82e::t_f34c3f30b0c8c0 5
+tests/test_guard.py
+  s_29c5d92aa2d82e::t_6267988f055927 77
+tests/test_reconcile.py
+  s_29c5d92aa2d82e::t_492a8da3716396 1,7,22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5cf79436be82a6c0299de5af5e4b46eb0d397f5c",
+  "prompts": {},
+  "sessions": {
+    "s_29c5d92aa2d82e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4f7048f-58aa-4075-95e9-bc1bcd9616e1",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Hasitha Athukorala <29634370+HasithaAthukorala@users.noreply.github.com>"
+    }
+  }
+}
