@@ -35,8 +35,9 @@ everything-as-context/        ← the root workspace: rules, skills, guardrails
 ├── .agents/
 │   ├── hooks/guard.py        ← blocks work on main, bad branch names, read-only edits
 │   ├── repo-access.json      ← which folders are read-only for agents
-│   └── skills/               ← create-ticket, verify-workspace, e2e-verify
+│   └── skills/               ← create-ticket, verify-workspace, e2e-verify, reconcile-wiki
 ├── scripts/doctor.sh         ← workspace health check, run before every task
+├── scripts/reconcile_wiki.py ← fails when the wiki and the code disagree
 ├── wiki/                     ← Memory
 ├── infra/                    ← World model: how the system is wired
 ├── api-collections/          ← World model: every endpoint (Bruno)
@@ -114,6 +115,20 @@ The same file drives three things:
 - the **console**, where a person runs one story, a branch or the whole tree with a click
 - the **command line**, which agents use to prove a change
 - the **nightly job** ([`.github/workflows/nightly-e2e.yml`](.github/workflows/nightly-e2e.yml))
+
+## A wiki that stays true: the reconciliation job
+
+A wiki only helps agents while it is true. The **reconciliation job** checks the wiki against
+the code, because a memory that is quietly wrong is worse than no memory.
+
+```bash
+python3 scripts/reconcile_wiki.py
+```
+
+It fails when an endpoint is in the code but in no spec, or in a spec but not in the code. It
+runs in CI and every night. The [`reconcile-wiki`](.agents/skills/reconcile-wiki/SKILL.md)
+skill has an agent do the deeper comparison and open pull requests for the gaps; a person
+decides which side is right.
 
 ## Can your system work this way?
 
