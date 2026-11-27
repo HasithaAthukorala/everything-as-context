@@ -14,13 +14,13 @@ This repository is a small, runnable example of one answer:
 
 It is a starter you can clone, run in a few minutes, and reshape for your own team. It suits
 small teams and startups best: each engineer runs their own agents in parallel, and the shared
-wiki keeps everyone in step.
+blueprint keeps everyone in step.
 
 ## The six layers
 
 | Layer | What it gives the agent | Where it lives here |
 |---|---|---|
-| 🧠 **Memory** | Why things are the way they are. The spec comes before the code. | [`wiki/`](wiki/) |
+| 🧠 **Memory** | Why things are the way they are. The spec comes before the code. | [`blueprint/`](blueprint/) |
 | 🌍 **World model** | What actually exists: wiring and every endpoint, as files. | [`infra/`](infra/), [`api-collections/`](api-collections/) |
 | ✋ **Hands** | A disposable place to run the system and prove a change. | [`local-env/`](local-env/) |
 | 👁 **Eyes** | Where people verify behaviour without reading code. | [`console/`](console/), [`e2e/`](e2e/) |
@@ -35,10 +35,10 @@ everything-as-context/        ← the root workspace: rules, skills, guardrails
 ├── .agents/
 │   ├── hooks/guard.py        ← blocks work on main, bad branch names, read-only edits
 │   ├── repo-access.json      ← which folders are read-only for agents
-│   └── skills/               ← create-ticket, verify-workspace, e2e-verify, reconcile-wiki
+│   └── skills/               ← create-ticket, verify-workspace, e2e-verify, reconcile-blueprint
 ├── scripts/doctor.sh         ← workspace health check, run before every task
-├── scripts/reconcile_wiki.py ← fails when the wiki and the code disagree
-├── wiki/                     ← Memory
+├── scripts/reconcile_blueprint.py ← fails when the blueprint and the code disagree
+├── blueprint/                ← Memory
 ├── infra/                    ← World model: how the system is wired
 ├── api-collections/          ← World model: every endpoint (Bruno)
 ├── local-env/                ← Hands: one command starts everything
@@ -48,7 +48,7 @@ everything-as-context/        ← the root workspace: rules, skills, guardrails
 ```
 
 **In a real setup, each of these folders is its own repository**, cloned inside the root
-workspace: the wiki is one repository, infrastructure another, each service another. They are
+workspace: the blueprint is one repository, infrastructure another, each service another. They are
 folders here so you can clone one thing and run it. The root stays the same either way: it
 holds what applies everywhere, each part adds its own `AGENTS.md`, and the root points to them.
 Agents sync the root before every task, so a new rule or skill reaches everyone on their next
@@ -95,7 +95,7 @@ Open the repository in your coding agent and give it a small task, for example:
 > Add an endpoint to delete a note. Follow the workspace rules.
 
 A well-behaved agent will run the health check, draft a ticket, update
-`wiki/specs/notes_api.md` and show it to you before coding, create a
+`blueprint/specs/notes_api.md` and show it to you before coding, create a
 `feature/DEMO-2-delete-note` branch, change the service, update the Bruno request and the story
 tree, run the stories, and only then propose a pull request.
 [`docs/walkthrough.md`](docs/walkthrough.md) follows that task step by step.
@@ -116,17 +116,17 @@ The same file drives three things:
 - the **command line**, which agents use to prove a change
 - the **nightly job** ([`.github/workflows/nightly-e2e.yml`](.github/workflows/nightly-e2e.yml))
 
-## A wiki that stays true: the reconciliation job
+## A blueprint that stays true: the reconciliation job
 
-A wiki only helps agents while it is true. The **reconciliation job** checks the wiki against
+A blueprint only helps agents while it is true. The **reconciliation job** checks the blueprint against
 the code, because a memory that is quietly wrong is worse than no memory.
 
 ```bash
-python3 scripts/reconcile_wiki.py
+python3 scripts/reconcile_blueprint.py
 ```
 
 It fails when an endpoint is in the code but in no spec, or in a spec but not in the code. It
-runs in CI and every night. The [`reconcile-wiki`](.agents/skills/reconcile-wiki/SKILL.md)
+runs in CI and every night. The [`reconcile-blueprint`](.agents/skills/reconcile-blueprint/SKILL.md)
 skill has an agent do the deeper comparison and open pull requests for the gaps; a person
 decides which side is right.
 
@@ -145,7 +145,7 @@ Four conditions:
 Tools such as BMAD, GitHub Spec Kit, OpenSpec and Kiro decide *how agents plan and split the
 work*. This harness decides *what agents can see, where they can act, and what keeps them
 safe*. They fit together: any of them can replace the simple ticket-and-spec flow in the
-Process layer. One rule keeps it healthy: the method's specs and stories go into your wiki and
+Process layer. One rule keeps it healthy: the method's specs and stories go into your blueprint and
 your tickets, not beside them.
 
 ## Make it yours

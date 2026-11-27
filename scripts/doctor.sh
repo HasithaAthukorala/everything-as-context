@@ -12,12 +12,12 @@ echo "Rules and guardrails"
 for f in AGENTS.md .agents/hooks/guard.py .agents/repo-access.json .claude/settings.json; do
   [ -f "$f" ] && ok "$f" || fail "$f is missing"
 done
-for s in create-ticket verify-workspace e2e-verify reconcile-wiki; do
+for s in create-ticket verify-workspace e2e-verify reconcile-blueprint; do
   [ -f ".agents/skills/$s/SKILL.md" ] && ok "skill: $s" || fail "skill $s is missing"
 done
 
 echo "Layers"
-for d in wiki/specs infra api-collections local-env services/notes-service console e2e; do
+for d in blueprint/specs infra api-collections local-env services/notes-service console e2e; do
   [ -d "$d" ] && ok "$d/" || fail "$d/ is missing"
 done
 

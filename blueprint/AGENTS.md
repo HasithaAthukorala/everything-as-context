@@ -1,4 +1,4 @@
-# wiki rules
+# blueprint rules
 
 These add to the root `AGENTS.md`.
 

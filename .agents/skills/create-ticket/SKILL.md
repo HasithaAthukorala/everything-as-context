@@ -17,7 +17,7 @@ Use this before any spec or code when there is no ticket yet.
    **Out of scope:** what will not change
    **Acceptance criteria:**
    - Given … when … then …
-   **Spec:** wiki/specs/<file>.md (existing or to be created)
+   **Spec:** blueprint/specs/<file>.md (existing or to be created)
    ```
 
 3. Once the developer confirms, create the ticket in your tracker (through its MCP server or

@@ -74,5 +74,5 @@ def test_edit_in_read_only_folder_is_blocked():
 
 
 def test_edit_elsewhere_is_allowed():
-    allowed = guard.decide({"tool_name": "Write", "tool_input": {"file_path": os.path.join(ROOT, "wiki", "specs", "x.md")}})
+    allowed = guard.decide({"tool_name": "Write", "tool_input": {"file_path": os.path.join(ROOT, "blueprint", "specs", "x.md")}})
     assert allowed is None

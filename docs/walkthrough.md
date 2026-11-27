@@ -24,14 +24,14 @@ confirm it:
 **Acceptance criteria:**
 - Given a member has a note, when they delete it, then the response is 204 and the note is gone
 - Given a member, when they delete another user's note, then the response is 404
-**Spec:** wiki/specs/notes_api.md
+**Spec:** blueprint/specs/notes_api.md
 ```
 
 It becomes `DEMO-2`.
 
 ## 3. Spec second (Memory)
 
-On a branch named `feature/DEMO-2-delete-note`, the agent updates `wiki/specs/notes_api.md`:
+On a branch named `feature/DEMO-2-delete-note`, the agent updates `blueprint/specs/notes_api.md`:
 a new row for `DELETE /v1/notes/{id}`, a rule about who may delete, and two scenarios. It shows
 you the change and opens a pull request for the spec **before** writing code.
 

@@ -15,8 +15,8 @@ jobs:
           python-version: "3.12"
       - name: Workspace health check
         run: ./scripts/doctor.sh
-      - name: Wiki reconciliation
-        run: python3 scripts/reconcile_wiki.py
+      - name: Blueprint reconciliation
+        run: python3 scripts/reconcile_blueprint.py
       - name: Install dependencies
         run: pip install -r services/notes-service/requirements.txt
       - name: Guard hook tests

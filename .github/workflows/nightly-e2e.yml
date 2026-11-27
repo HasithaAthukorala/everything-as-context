@@ -12,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Wiki reconciliation
-        run: python3 scripts/reconcile_wiki.py
+      - name: Blueprint reconciliation
+        run: python3 scripts/reconcile_blueprint.py
       - name: Start the local environment
         run: ./local-env/up.sh
       - name: Run every user story

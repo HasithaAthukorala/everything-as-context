@@ -11,11 +11,11 @@ repository in a real setup (see `README.md`).
 2. **Ticket first.** Every change needs a ticket ID (for example `DEMO-12`). If the developer
    did not give one, draft a ticket with `.agents/skills/create-ticket/SKILL.md` and confirm it
    with them.
-3. **Spec second.** Find the spec in `wiki/specs/`. Update it, or create one from
-   `wiki/specs/templates/spec_template.md`. Show the spec to the developer and open its pull
+3. **Spec second.** Find the spec in `blueprint/specs/`. Update it, or create one from
+   `blueprint/specs/templates/spec_template.md`. Show the spec to the developer and open its pull
    request **before** writing implementation code.
 4. **Implement, using the layers as context.**
-   - `wiki/`: why things are the way they are.
+   - `blueprint/`: why things are the way they are.
    - `infra/`: what runs, and how it is wired.
    - `api-collections/`: every endpoint, as plain text. Update it when an endpoint changes.
    - `local-env/`: where you run the system to prove your change.
@@ -25,7 +25,7 @@ repository in a real setup (see `README.md`).
 
 ## Engineering rules
 
-1. **The wiki is the single source of truth.** Do not make architectural assumptions. If the
+1. **The blueprint is the single source of truth.** Do not make architectural assumptions. If the
    spec and the code disagree, say so and ask which is right.
 2. **Clean architecture.** Keep domain logic apart from HTTP and storage code. Storage imports
    stay in the repository layer.
@@ -47,4 +47,4 @@ These rules are also enforced where they can be: `.agents/hooks/guard.py` blocks
 Each part can add its own rules, and this root points to them:
 
 - notes-service: @services/notes-service/AGENTS.md
-- wiki: @wiki/AGENTS.md
+- blueprint: @blueprint/AGENTS.md
