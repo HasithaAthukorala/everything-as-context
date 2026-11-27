@@ -1,0 +1,34 @@
+README.md
+  s_29c5d92aa2d82e::t_cc7a6547efed2b 119-132
+  s_29c5d92aa2d82e::t_c0e8e1fcbbaa88 38,40
+tests/test_reconcile.py
+  s_29c5d92aa2d82e::t_79f0b296e3f442 1-23
+.github/workflows/nightly-e2e.yml
+  s_29c5d92aa2d82e::t_caa0d179d1691e 15-16
+.agents/skills/reconcile-wiki/SKILL.md
+  s_29c5d92aa2d82e::t_890136910ea38d 1-36
+wiki/README.md
+  s_29c5d92aa2d82e::t_2bddc1d5ae2924 12-23
+.github/workflows/ci.yml
+  s_29c5d92aa2d82e::t_8260c62c79d6f4 18-19
+scripts/doctor.sh
+  s_29c5d92aa2d82e::t_f94738d1ddf29e 15
+scripts/reconcile_wiki.py
+  s_29c5d92aa2d82e::t_93bfa9023bbf1f 1-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aee33523f7a24227872deb8480bdf5b98e6c239d",
+  "prompts": {},
+  "sessions": {
+    "s_29c5d92aa2d82e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4f7048f-58aa-4075-95e9-bc1bcd9616e1",
+        "model": "unknown"
+      },
+      "human_author": "Hasitha Athukorala <29634370+HasithaAthukorala@users.noreply.github.com>"
+    }
+  }
+}
