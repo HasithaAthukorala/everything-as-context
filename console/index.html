@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console</title>
+<style>
+  :root { --bg:#14213D; --panel:#1E2D4F; --text:#F6F5F1; --muted:#BFC8D6; --accent:#E07A45; --pass:#7FD1A1; --fail:#FF9B8A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font:600 32px/1.2 Georgia, serif; margin:0 0 8px; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:24px; }
+  button { font:inherit; font-weight:600; color:var(--bg); background:var(--accent); border:0; border-radius:8px; padding:8px 16px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.small { padding:4px 12px; font-size:14px; }
+  #summary { color:var(--muted); }
+  ul { list-style:none; margin:0; padding:0; }
+  ul ul { margin-left:18px; padding-left:20px; border-left:3px solid var(--accent); }
+  li { margin-top:10px; }
+  .node { display:flex; flex-wrap:wrap; align-items:center; gap:12px; background:var(--panel); border-radius:10px; padding:12px 16px; }
+  .title { flex:1; min-width:180px; }
+  .req { font:13px ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--muted); }
+  .status { font-weight:600; min-width:64px; text-align:right; }
+  .status.pass { color:var(--pass); } .status.fail { color:var(--fail); } .status.skip { color:var(--muted); }
+  .detail { flex-basis:100%; color:var(--fail); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Console</h1>
+  <p class="lead">The eyes layer: run any user story against the running system and see the result.
+  The stories come from <code>e2e/stories.json</code>, the same file the command-line runner and the nightly job use.</p>
+  <div class="bar">
+    <button id="run-all">Run all stories</button>
+    <span id="summary" role="status"></span>
+  </div>
+  <ul id="tree"></ul>
+</main>
+<script>
+const API = "/api";
+const tree = document.getElementById("tree");
+const summary = document.getElementById("summary");
+const runAll = document.getElementById("run-all");
+let stories = [];
+const views = new Map();   // story id -> {status, detail}
+const parents = new Map(); // story id -> parent story
+
+function render(list, parentEl, parent) {
+  for (const story of list) {
+    if (parent) parents.set(story.id, parent);
+    const li = document.createElement("li");
+    const node = document.createElement("div"); node.className = "node";
+    const title = document.createElement("div"); title.className = "title";
+    title.textContent = story.title;
+    const req = document.createElement("div"); req.className = "req";
+    req.textContent = story.request.method + " " + story.request.path;
+    title.appendChild(req);
+    const status = document.createElement("span"); status.className = "status";
+    const button = document.createElement("button"); button.className = "small";
+    button.textContent = "Run";
+    button.setAttribute("aria-label", "Run: " + story.title);
+    button.addEventListener("click", () => runFrom(story));
+    const detail = document.createElement("div"); detail.className = "detail"; detail.hidden = true;
+    node.append(title, status, button, detail);
+    li.appendChild(node);
+    views.set(story.id, { status, detail });
+    if (story.children && story.children.length) {
+      const ul = document.createElement("ul");
+      render(story.children, ul, story);
+      li.appendChild(ul);
+    }
+    parentEl.appendChild(li);
+  }
+}
+
+function mark(story, state, problem) {
+  const view = views.get(story.id);
+  view.status.className = "status " + state;
+  view.status.textContent = { pass: "Pass", fail: "Fail", skip: "Skipped", run: "…" }[state];
+  view.detail.hidden = !problem;
+  view.detail.textContent = problem || "";
+}
+
+function markSkipped(list) {
+  for (const s of list || []) { mark(s, "skip"); markSkipped(s.children); }
+}
+
+function check(expect, status, text) {
+  if (status !== expect.status) return "Expected status " + expect.status + ", got " + status;
+  if (expect.contains && !text.includes(expect.contains)) return "Response does not contain '" + expect.contains + "'";
+  if (expect.body) {
+    const data = JSON.parse(text);
+    for (const [key, value] of Object.entries(expect.body))
+      if (data[key] !== value) return "Expected " + key + "=" + value + ", got " + data[key];
+  }
+  return null;
+}
+
+async function runOne(story, context, counts) {
+  mark(story, "run");
+  let problem, text = "";
+  try {
+    const headers = { "Content-Type": "application/json" };
+    if (story.request.token) headers.Authorization = "Bearer " + (context[story.request.token] || "");
+    const response = await fetch(API + story.request.path, {
+      method: story.request.method, headers,
+      body: story.request.body === undefined ? undefined : JSON.stringify(story.request.body),
+    });
+    text = await response.text();
+    problem = check(story.expect, response.status, text);
+  } catch (error) {
+    problem = "Request failed: " + error.message;
+  }
+  if (problem) { counts.fail++; mark(story, "fail", problem); return false; }
+  counts.pass++; mark(story, "pass");
+  for (const [name, key] of Object.entries(story.save || {})) context[name] = JSON.parse(text)[key];
+  return true;
+}
+
+async function runTree(story, context, counts) {
+  if (await runOne(story, context, counts)) {
+    for (const child of story.children || []) await runTree(child, context, counts);
+  } else {
+    markSkipped(story.children);
+  }
+}
+
+async function withLock(work) {
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+  const counts = { pass: 0, fail: 0 };
+  summary.textContent = "Running…";
+  try { await work(counts); } finally {
+    document.querySelectorAll("button").forEach(b => b.disabled = false);
+    summary.textContent = counts.pass + " passed, " + counts.fail + " failed";
+  }
+}
+
+// Run a story's ancestors first (it needs what they save), then the story and everything under it.
+function runFrom(story) {
+  const trail = [];
+  for (let s = story; s; s = parents.get(s.id)) trail.unshift(s);
+  return withLock(async counts => {
+    const context = {};
+    for (const ancestor of trail.slice(0, -1))
+      if (!(await runOne(ancestor, context, counts))) { mark(story, "skip"); markSkipped(story.children); return; }
+    await runTree(story, context, counts);
+  });
+}
+
+runAll.addEventListener("click", () => withLock(async counts => {
+  for (const story of stories) await runTree(story, {}, counts);
+}));
+
+fetch("/stories.json").then(r => r.json()).then(data => { stories = data; render(stories, tree, null); })
+  .catch(() => { summary.textContent = "Could not load /stories.json. Is the local environment running?"; });
+</script>
+</body>
+</html>

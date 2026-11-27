@@ -1,0 +1,24 @@
+name: everything-as-context
+
+services:
+  notes-service:
+    build: ../services/notes-service
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  console:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ../console:/usr/share/nginx/html:ro
+      - ../e2e/stories.json:/usr/share/nginx/stories/stories.json:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      notes-service:
+        condition: service_healthy

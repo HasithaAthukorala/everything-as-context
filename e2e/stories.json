@@ -1,0 +1,52 @@
+[
+  {
+    "id": "member-login",
+    "title": "Member logs in",
+    "request": {"method": "POST", "path": "/v1/sessions", "body": {"username": "member", "password": "member-demo"}},
+    "expect": {"status": 201},
+    "save": {"member_token": "token"},
+    "children": [
+      {
+        "id": "member-creates-note",
+        "title": "Member creates a note",
+        "request": {"method": "POST", "path": "/v1/notes", "token": "member_token", "body": {"text": "Story test note"}},
+        "expect": {"status": 201, "body": {"owner": "member"}},
+        "children": [
+          {
+            "id": "member-sees-note",
+            "title": "Member sees the note in their list",
+            "request": {"method": "GET", "path": "/v1/notes", "token": "member_token"},
+            "expect": {"status": 200, "contains": "Story test note"}
+          }
+        ]
+      },
+      {
+        "id": "member-empty-note",
+        "title": "An empty note is rejected",
+        "request": {"method": "POST", "path": "/v1/notes", "token": "member_token", "body": {"text": "   "}},
+        "expect": {"status": 400}
+      }
+    ]
+  },
+  {
+    "id": "admin-login",
+    "title": "Admin logs in",
+    "request": {"method": "POST", "path": "/v1/sessions", "body": {"username": "admin", "password": "admin-demo"}},
+    "expect": {"status": 201, "body": {"role": "admin"}},
+    "save": {"admin_token": "token"},
+    "children": [
+      {
+        "id": "admin-sees-all-notes",
+        "title": "Admin sees everyone's notes",
+        "request": {"method": "GET", "path": "/v1/notes", "token": "admin_token"},
+        "expect": {"status": 200, "contains": "notes"}
+      }
+    ]
+  },
+  {
+    "id": "no-token",
+    "title": "A request without a token is rejected",
+    "request": {"method": "GET", "path": "/v1/notes"},
+    "expect": {"status": 401}
+  }
+]

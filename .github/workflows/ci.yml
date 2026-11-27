@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Workspace health check
+        run: ./scripts/doctor.sh
+      - name: Install dependencies
+        run: pip install -r services/notes-service/requirements.txt
+      - name: Guard hook tests
+        run: python -m pytest tests
+      - name: notes-service tests
+        working-directory: services/notes-service
+        run: python -m pytest

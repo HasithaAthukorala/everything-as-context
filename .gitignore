@@ -1,0 +1,18 @@
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Agent scratch space (see AGENTS.md)
+/agent-workspace/
+
+# Local Claude state (keep the shared settings.json tracked)
+.claude/*
+!.claude/settings.json

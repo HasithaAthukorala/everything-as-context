@@ -1,0 +1,24 @@
+name: Nightly E2E
+
+# Starts the whole system and runs every user story. Pull-request checks catch problems in
+# the code that changed; this catches problems between parts that no single change touched.
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the local environment
+        run: ./local-env/up.sh
+      - name: Run every user story
+        run: python3 e2e/run_stories.py
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml logs
+      - name: Stop the local environment
+        if: always()
+        run: ./local-env/down.sh

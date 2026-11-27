@@ -1,0 +1,28 @@
+meta {
+  name: Create note
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/notes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "text": "A note from Bruno"
+  }
+}
+
+tests {
+  test("returns 201 and the note", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().text).to.equal("A note from Bruno");
+  });
+}
