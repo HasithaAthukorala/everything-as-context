@@ -1,0 +1,113 @@
+.agents/hooks/guard.py
+  s_29c5d92aa2d82e::t_f3f37a508b7269 1-118
+e2e/run_stories.py
+  s_29c5d92aa2d82e::t_42e2e518e17e86 1-109
+local-env/down.sh
+  s_29c5d92aa2d82e::t_7440475aa20e8e 1-5
+local-env/up.sh
+  s_29c5d92aa2d82e::t_2862e0ba8d9c04 1-17
+local-env/up_no_docker.py
+  s_29c5d92aa2d82e::t_26fff61d99d91b 1-72
+scripts/doctor.sh
+  s_29c5d92aa2d82e::t_8155b9a27bacec 1-39
+vendor/README.md
+  s_29c5d92aa2d82e::t_8909e71318e530 1-4
+.agents/repo-access.json
+  s_29c5d92aa2d82e::t_39382e165da300 1-3
+.agents/skills/create-ticket/SKILL.md
+  s_29c5d92aa2d82e::t_6e6700ea3a1747 1-28
+.agents/skills/e2e-verify/SKILL.md
+  s_29c5d92aa2d82e::t_fc694cf707cd41 1-36
+.agents/skills/verify-workspace/SKILL.md
+  s_29c5d92aa2d82e::t_ffadede0000c89 1-20
+.claude/settings.json
+  s_29c5d92aa2d82e::t_e8f002eef06510 1-15
+.github/workflows/ci.yml
+  s_29c5d92aa2d82e::t_2adbfbb651c1f2 1-24
+.github/workflows/nightly-e2e.yml
+  s_29c5d92aa2d82e::t_12eeaa6fbab7df 1-24
+.gitignore
+  s_29c5d92aa2d82e::t_c059cc3b5ac6e5 1-18
+AGENTS.md
+  s_29c5d92aa2d82e::t_6ecc32dce44543 1-50
+CLAUDE.md
+  s_29c5d92aa2d82e::t_a51b277c346ce5 1
+LICENSE
+  s_29c5d92aa2d82e::t_5791d8b7c5c830 1-21
+README.md
+  s_29c5d92aa2d82e::t_67563d611177d5 1-151
+"api-collections/Create note.bru"
+  s_29c5d92aa2d82e::t_62a8329f389768 1-28
+"api-collections/List notes.bru"
+  s_29c5d92aa2d82e::t_7cc56fec7cdce2 1-22
+"api-collections/Log in.bru"
+  s_29c5d92aa2d82e::t_b44f7a272e6930 1-29
+api-collections/README.md
+  s_29c5d92aa2d82e::t_3d10f07ac1e2ff 1-12
+api-collections/bruno.json
+  s_29c5d92aa2d82e::t_572aa6691dd41e 1-5
+api-collections/environments/local.bru
+  s_29c5d92aa2d82e::t_aef637811efa5b 1-3
+console/index.html
+  s_29c5d92aa2d82e::t_41fe1882290467 1-160
+docs/walkthrough.md
+  s_29c5d92aa2d82e::t_9a3921834a019e 1-82
+e2e/stories.json
+  s_29c5d92aa2d82e::t_1d3e5ee5d03327 1-52
+infra/README.md
+  s_29c5d92aa2d82e::t_e3f485f38e85f9 1-11
+infra/docker-compose.yml
+  s_29c5d92aa2d82e::t_4718a76529d1f4 1-24
+infra/nginx.conf
+  s_29c5d92aa2d82e::t_85da7894742d92 1-19
+local-env/README.md
+  s_29c5d92aa2d82e::t_edbe621828ba4a 1-24
+services/notes-service/AGENTS.md
+  s_29c5d92aa2d82e::t_36e131d09842da 1-11
+services/notes-service/Dockerfile
+  s_29c5d92aa2d82e::t_7cd047cecb23d2 1-7
+services/notes-service/app/domain.py
+  s_29c5d92aa2d82e::t_2566974942203a 1-28
+services/notes-service/app/main.py
+  s_29c5d92aa2d82e::t_13289cca217465 1-32
+services/notes-service/app/repository.py
+  s_29c5d92aa2d82e::t_4be55ec21247dd 1-37
+services/notes-service/app/router.py
+  s_29c5d92aa2d82e::t_a5e76da704f180 1-59
+services/notes-service/app/service.py
+  s_29c5d92aa2d82e::t_8bcfe5d90f39f5 1-44
+services/notes-service/pytest.ini
+  s_29c5d92aa2d82e::t_4ddd6b41cc587d 1-3
+services/notes-service/requirements.txt
+  s_29c5d92aa2d82e::t_3650b7d7cb7ff9 1-4
+services/notes-service/tests/test_notes.py
+  s_29c5d92aa2d82e::t_9c0caee76f5250 1-71
+tests/test_guard.py
+  s_29c5d92aa2d82e::t_acac44d867be26 1-78
+wiki/AGENTS.md
+  s_29c5d92aa2d82e::t_64a0302c63fc20 1-9
+wiki/README.md
+  s_29c5d92aa2d82e::t_ddb3f28060b98f 1-11
+wiki/decisions/0001-in-memory-storage.md
+  s_29c5d92aa2d82e::t_7dcc63958853c2 1-27
+wiki/specs/notes_api.md
+  s_29c5d92aa2d82e::t_11b52d6e526d10 1-64
+wiki/specs/templates/spec_template.md
+  s_29c5d92aa2d82e::t_c56a11793d6b8d 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "592a65c81b07ca4327d7a743ceed371f35fbe2ff",
+  "prompts": {},
+  "sessions": {
+    "s_29c5d92aa2d82e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4f7048f-58aa-4075-95e9-bc1bcd9616e1",
+        "model": "unknown"
+      },
+      "human_author": "Hasitha Athukorala <29634370+HasithaAthukorala@users.noreply.github.com>"
+    }
+  }
+}
