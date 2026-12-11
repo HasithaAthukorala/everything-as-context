@@ -1,0 +1,19 @@
+README.md
+  s_29c5d92aa2d82e::t_de39c7eff634df 26,46,77,107,113,115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "efc633f25fbcdd43fcbf9fb37038056fcc3d1a60",
+  "prompts": {},
+  "sessions": {
+    "s_29c5d92aa2d82e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4f7048f-58aa-4075-95e9-bc1bcd9616e1",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Hasitha Athukorala <29634370+HasithaAthukorala@users.noreply.github.com>"
+    }
+  }
+}
