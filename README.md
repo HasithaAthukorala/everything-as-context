@@ -23,7 +23,7 @@ blueprint keeps everyone in step.
 | 🧠 **Memory** | Why things are the way they are. The spec comes before the code. | [`blueprint/`](blueprint/) |
 | 🌍 **World model** | What actually exists: wiring and every endpoint, as files. | [`infra/`](infra/), [`api-collections/`](api-collections/) |
 | ✋ **Hands** | A disposable place to run the system and prove a change. | [`local-env/`](local-env/) |
-| 👁 **Eyes** | Where people verify behaviour without reading code. | [`console/`](console/), [`e2e/`](e2e/) |
+| 👁 **Eyes** | The Dev Console: where people test and verify behaviour without reading code. | [`console/`](console/), [`e2e/`](e2e/) |
 | 🛡 **Guardrails** | Rules that tooling enforces, not just rules in a file. | [`AGENTS.md`](AGENTS.md), [`.agents/hooks/guard.py`](.agents/hooks/guard.py) |
 | 🔁 **Process** | One path for people and agents: ticket → spec → code → review. | [`AGENTS.md`](AGENTS.md), [`.agents/skills/`](.agents/skills/) |
 
@@ -43,7 +43,7 @@ everything-as-context/        ← the root workspace: rules, skills, guardrails
 ├── api-collections/          ← World model: every endpoint (Bruno)
 ├── local-env/                ← Hands: one command starts everything
 ├── services/notes-service/   ← a tiny example API, with its own rules file
-├── console/                  ← Eyes: run user stories from a web page
+├── console/                  ← Eyes: the Dev Console, run user stories from a web page
 └── e2e/                      ← the user-story tree and its command-line runner
 ```
 
@@ -74,7 +74,7 @@ python3 local-env/up_no_docker.py
 
 Then:
 
-1. Open the console at <http://localhost:8080> and press **Run all stories**.
+1. Open the Dev Console at <http://localhost:8080> and press **Run all stories**.
 2. Or run the same stories from the command line:
 
    ```bash
@@ -104,15 +104,15 @@ The rules file is `AGENTS.md`, which most coding agents read. The guard hook is 
 Claude Code in `.claude/settings.json`; for another tool, point its pre-tool hook at
 `.agents/hooks/guard.py`.
 
-## The console as a remote control
+## The Dev Console as a remote control
 
 `e2e/stories.json` lists what users do, grouped by role, as a tree: logging in sits at the
 root, and the stories that depend on it branch out below. Each story is one end-to-end test.
 The same file drives three things:
 
-![The console after running all stories](docs/console.jpg)
+![The Dev Console after running all stories](docs/console.jpg)
 
-- the **console**, where a person runs one story, a branch or the whole tree with a click
+- the **Dev Console**, where a person runs one story, a branch or the whole tree with a click
 - the **command line**, which agents use to prove a change
 - the **nightly job** ([`.github/workflows/nightly-e2e.yml`](.github/workflows/nightly-e2e.yml))
 
